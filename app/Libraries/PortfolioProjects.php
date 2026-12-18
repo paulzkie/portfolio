@@ -99,6 +99,35 @@ class PortfolioProjects
                 'created_at' => '2024-01-01 00:00:00',
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
+            [
+                'id' => 'external-adsynapse',
+                'title' => 'Adsynapse Ad-Tech Platform',
+                'slug' => 'adsynapse-ad-tech-platform',
+                'description' => 'A multi-tenant ad-tech platform for affiliate tracking, pixel analytics, campaign redirects, retargeting, high-volume data processing, and real-time analytics dashboards. Integrates the Meta Conversions API, DSP reporting adapters, Stripe billing, and AWS S3 media storage, with queues, role-based permissions, activity logs, backups, web push notifications, multi-language support, automated tests, and CI/CD with GitHub Actions.',
+                'tech_stack' => ['PHP', 'Laravel', 'React', 'Inertia.js', 'TypeScript', 'Tailwind CSS', 'Recharts', 'MySQL', 'Stripe', 'Meta Conversions API', 'AWS SDK / S3', 'GitHub Actions'],
+                'category' => 'web',
+                'featured' => true,
+                'image' => base_url('images/projects/adsynapse-logo.png'),
+                'repo_url' => null,
+                'demo_url' => null,
+                'created_at' => '2026-01-01 00:00:00',
+                'updated_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'id' => 'external-pwakings',
+                'title' => 'PWAKings Multi-Tenant SaaS / PWA Platform',
+                'slug' => 'pwakings-saas-pwa-platform',
+                'description' => 'A multi-tenant SaaS platform for creating installable Progressive Web Apps, with push notifications, custom domains, and Stripe subscription billing. Includes Telegram bot integration, two-factor authentication, JWT, image processing, HTML sanitization, and a GitHub Actions release pipeline.',
+                'tech_stack' => ['PHP', 'Laravel', 'JavaScript', 'MySQL', 'PWA', 'Web Push (VAPID)', 'Stripe', 'Telegram Bot API', 'JWT', 'GitHub Actions', 'Mobile Responsive'],
+                'category' => 'web',
+                'featured' => true,
+                'image' => base_url('images/projects/pwakings-logo.svg'),
+                'image_bg' => 'dark', // logo has white lettering
+                'repo_url' => null,
+                'demo_url' => null,
+                'created_at' => '2026-01-01 00:00:00',
+                'updated_at' => date('Y-m-d H:i:s'),
+            ],
 
             // ---------- n8n automation projects (from the CV) ----------
             [

@@ -132,3 +132,16 @@ From then on, every push to `main` deploys.
 - To refresh the About skills after editing `app/Database/Seeds/SkillSeeder.php`, run on the server:
   `cd /var/www/portfolio && php spark db:seed SkillSeeder` (needs a DB user with `CREATE`/`DROP`
   for `TRUNCATE`; or run it as `sudo mysql`-level user once).
+
+## Live setup (December 2026)
+
+- Server: Oracle Cloud "kaliham" box, 129.221.221.103 (Oracle Linux 9, aarch64), set up with
+  `deploy/oracle-linux-setup.sh`.
+- **https://portfolio.paulzkiesite.xyz** goes through a **Cloudflare Tunnel** named `portfolio`
+  (service `cloudflared-portfolio`, config `/etc/cloudflared/portfolio.yml`). Cloudflare does
+  HTTPS; the tunnel hands requests to Caddy's `http://portfolio.paulzkiesite.xyz` block on
+  localhost, which only accepts tunnel traffic, redirects `http://` visitors to `https://`, and
+  sets `HTTPS=on` for PHP so `app.forceGlobalSecureRequests` doesn't loop.
+- `https://portfolio.129-221-221-103.sslip.io` also works (Caddy's own Let's Encrypt cert).
+- Deploy: `bash deploy/deploy-from-pc.sh` while GitHub Actions is blocked for the account;
+  afterwards set the repo variable `DEPLOY_ENABLED=true`.

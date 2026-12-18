@@ -11,7 +11,7 @@ HOST=129.221.221.103
 USER=deploy
 KEY="$HOME/.ssh/portfolio_deploy"
 APP_DIR=/var/www/portfolio
-SITE_URL=https://portfolio.129-221-221-103.sslip.io/
+SITE_URL=https://portfolio.paulzkiesite.xyz/
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$(mktemp -d)"

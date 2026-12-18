@@ -1,0 +1,133 @@
+# Build the portfolio and deploy it to the Oracle Cloud server over SSH.
+#
+# Runs on every push to main, or by hand from the Actions tab ("Run workflow").
+# Free: GitHub-hosted runners include 2,000 minutes/month for private repos (unlimited for public);
+# one deploy takes about 1-2 minutes.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   OCI_HOST         server public IP or hostname
+#   OCI_USER         SSH user that owns the deploy folder (e.g. "deploy")
+#   OCI_SSH_KEY      private key of a deploy-only SSH key pair (whole file, including BEGIN/END lines)
+#   OCI_KNOWN_HOSTS  output of `ssh-keyscan -H <server>` (pins the server's host key)
+#   DEPLOY_PATH      folder on the server, e.g. /var/www/portfolio
+# Optional:
+#   OCI_SSH_PORT     SSH port if not 22
+#
+# The server keeps its own .env and writable/ folder; this workflow never sends or deletes them.
+# See deploy/SERVER-SETUP.md for the one-time server setup.
+
+name: Deploy to Oracle Cloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the running one
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Off until the server and secrets are ready: set the repository variable DEPLOY_ENABLED = true
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, mysqli, curl
+          tools: composer:v2
+          coverage: none
+
+      - name: Install PHP dependencies (production only)
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          test -f public/build/.vite/manifest.json || test -f public/build/manifest.json
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.OCI_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload files
+        env:
+          HOST: ${{ secrets.OCI_HOST }}
+          USER: ${{ secrets.OCI_USER }}
+          PORT: ${{ secrets.OCI_SSH_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes" \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='src/' \
+            --exclude='tests/' \
+            --exclude='deploy/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='/writable/' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='vite.config.js' \
+            --exclude='phpunit.xml.dist' \
+            --exclude='serve.sh' \
+            ./ "$USER@$HOST:$DEPLOY_PATH/"
+
+      - name: Finish on server
+        env:
+          HOST: ${{ secrets.OCI_HOST }}
+          USER: ${{ secrets.OCI_USER }}
+          PORT: ${{ secrets.OCI_SSH_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=yes "$USER@$HOST" bash -s -- "$DEPLOY_PATH" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          # writable/ subfolders must exist and stay writable by PHP-FPM (see SERVER-SETUP.md)
+          mkdir -p writable/cache writable/logs writable/session writable/uploads writable/debugbar
+          # Clear CodeIgniter's cache so config/route changes take effect
+          php spark cache:clear || true
+          echo "Deployed $(date -u '+%Y-%m-%d %H:%M UTC')"
+          REMOTE
+
+      - name: Smoke test
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        if: ${{ vars.SITE_URL != '' }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL")
+          echo "GET $SITE_URL -> $code"
+          test "$code" = "200"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

@@ -1,0 +1,28 @@
+# Caddy site block for the portfolio.
+# Add this to /etc/caddy/Caddyfile (next to your other sites), then:  sudo systemctl reload caddy
+# Caddy gets and renews the HTTPS certificate automatically (free, Let's Encrypt).
+
+portfolio.paulzkiesite.xyz {
+	# Only the public/ folder is served; app code, .env and writable/ stay unreachable
+	root * /var/www/portfolio/public
+
+	encode zstd gzip
+
+	# Built assets have hashed file names, so they can be cached for a long time
+	@assets path /build/assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Socket path depends on the PHP version and OS:
+	#   Ubuntu:        unix//run/php/php8.4-fpm.sock
+	#   Oracle Linux:  unix//run/php-fpm/www.sock
+	php_fastcgi unix//run/php/php8.4-fpm.sock
+
+	file_server
+}

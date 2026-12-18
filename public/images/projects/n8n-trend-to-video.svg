@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14101a"/><stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.15" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#ff1493" stop-opacity=".35"/><stop offset="1" stop-color="#ff1493" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.85" r="0.6">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity=".35"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+      <stop offset="0" stop-color="#ff1493"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#ffffff" opacity=".07"/>
+    </pattern>
+    <style>
+      .edge { fill: none; stroke: url(#edge); stroke-width: 3; stroke-linecap: round; }
+      .node { fill: #1c1823; stroke: rgba(255,255,255,.14); stroke-width: 1.5; }
+      .node.accent { fill: #2a1424; stroke: #ff1493; }
+      .icon { font: 20px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; }
+      .label { font: 700 15px 'Segoe UI', system-ui, sans-serif; fill: #fff; }
+      .sub { font: 500 11.5px 'Segoe UI', system-ui, sans-serif; fill: rgba(255,255,255,.6); }
+      .title { font: 800 26px 'Segoe UI', system-ui, sans-serif; fill: #fff; letter-spacing: -.5px; }
+      .tag { font: 700 12px 'Segoe UI', system-ui, sans-serif; fill: #ff1493; letter-spacing: 1.5px; }
+    </style>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <rect width="800" height="450" fill="url(#glowA)"/>
+  <rect width="800" height="450" fill="url(#glowB)"/>
+  <text x="40" y="58" class="tag">N8N · AI AUTOMATION</text>
+  <text x="40" y="92" class="title">AI Trend-to-Video</text>
+  <g>
+    <path d="M190 182 C230 182, 190 182, 230 182" class="edge"/><circle cx="230" cy="182" r="4" fill="#ff1493"/>
+    <path d="M380 182 C420 182, 380 182, 420 182" class="edge"/><circle cx="420" cy="182" r="4" fill="#ff1493"/>
+    <path d="M495 214 C495 257, 495 257, 495 300" class="edge"/><circle cx="495" cy="300" r="4" fill="#ff1493"/>
+    <path d="M570 332 C610 332, 570 332, 610 332" class="edge"/><circle cx="610" cy="332" r="4" fill="#ff1493"/>
+    <path d="M570 182 C610 182, 570 182, 610 182" class="edge"/><circle cx="610" cy="182" r="4" fill="#ff1493"/>
+  </g>
+    <g transform="translate(40 150)">
+      <rect width="150" height="64" rx="14" class="node"/>
+      <text x="16" y="28" class="icon">📈</text>
+      <text x="44" y="27" class="label">Trends</text>
+      <text x="44" y="45" class="sub">social media</text>
+    </g>
+    <g transform="translate(230 150)">
+      <rect width="150" height="64" rx="14" class="node"/>
+      <text x="16" y="28" class="icon">🧠</text>
+      <text x="44" y="27" class="label">AI Analysis</text>
+      <text x="44" y="45" class="sub">content + prompts</text>
+    </g>
+    <g transform="translate(420 150)">
+      <rect width="150" height="64" rx="14" class="node"/>
+      <text x="16" y="28" class="icon">💬</text>
+      <text x="44" y="27" class="label">Telegram</text>
+      <text x="44" y="45" class="sub">review</text>
+    </g>
+    <g transform="translate(420 300)">
+      <rect width="150" height="64" rx="14" class="node accent"/>
+      <text x="16" y="28" class="icon">✅</text>
+      <text x="44" y="27" class="label">Approval</text>
+      <text x="44" y="45" class="sub">human in the loop</text>
+    </g>
+    <g transform="translate(610 300)">
+      <rect width="150" height="64" rx="14" class="node"/>
+      <text x="16" y="28" class="icon">🎬</text>
+      <text x="44" y="27" class="label">Video API</text>
+      <text x="44" y="45" class="sub">generate + poll</text>
+    </g>
+    <g transform="translate(610 150)">
+      <rect width="150" height="64" rx="14" class="node"/>
+      <text x="16" y="28" class="icon">🔁</text>
+      <text x="44" y="27" class="label">Retries</text>
+      <text x="44" y="45" class="sub">failure handling</text>
+    </g>
+</svg>

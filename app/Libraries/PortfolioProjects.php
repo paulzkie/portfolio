@@ -141,7 +141,7 @@ class PortfolioProjects
                 'image' => base_url('images/projects/n8n-buildhawk.svg'),
                 'image_bg' => 'dark',
                 'image_fit' => 'cover', // full-bleed illustration, not a logo
-                'repo_url' => null,
+                'repo_url' => 'https://github.com/paulzkie/n8n-automation-projects/tree/main/buildhawk-ai-employees',
                 'demo_url' => null,
                 'created_at' => '2026-01-01 00:00:00',
                 'updated_at' => date('Y-m-d H:i:s'),
@@ -157,7 +157,7 @@ class PortfolioProjects
                 'image' => base_url('images/projects/n8n-trend-to-video.svg'),
                 'image_bg' => 'dark',
                 'image_fit' => 'cover', // full-bleed illustration, not a logo
-                'repo_url' => null,
+                'repo_url' => 'https://github.com/paulzkie/n8n-automation-projects/tree/main/ai-trend-to-video',
                 'demo_url' => null,
                 'created_at' => '2026-01-01 00:00:00',
                 'updated_at' => date('Y-m-d H:i:s'),
@@ -173,7 +173,7 @@ class PortfolioProjects
                 'image' => base_url('images/projects/n8n-brand-creative.svg'),
                 'image_bg' => 'dark',
                 'image_fit' => 'cover', // full-bleed illustration, not a logo
-                'repo_url' => null,
+                'repo_url' => 'https://github.com/paulzkie/n8n-automation-projects/tree/main/ai-brand-creative',
                 'demo_url' => null,
                 'created_at' => '2026-01-01 00:00:00',
                 'updated_at' => date('Y-m-d H:i:s'),

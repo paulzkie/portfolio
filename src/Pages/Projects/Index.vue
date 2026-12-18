@@ -166,7 +166,11 @@ const categoryOptions = computed(() => {
     { value: 'mobile', label: 'Mobile' },
     { value: 'desktop', label: 'Desktop' },
     { value: 'automation', label: 'Automation' },
-  ].map(c => ({ ...c, count: base.filter(p => matchesCategory(p, c.value)).length }))
+  ]
+    // Hide a category that has no projects at all (judged on the full list, so tabs
+    // don't appear and disappear while searching); keep the one currently selected
+    .filter(c => !c.value || c.value === filters.value.category || allProjects.value.some(p => matchesCategory(p, c.value)))
+    .map(c => ({ ...c, count: base.filter(p => matchesCategory(p, c.value)).length }))
 })
 
 const techOptions = computed(() => {

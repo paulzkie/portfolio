@@ -46,16 +46,9 @@ body {
   background: rgba(255, 20, 147, 0.2);
 }
 
+/* Keep phone text readable: never shrink the root size below 15px. */
 @media (max-width: 1200px) {
   html { font-size: 15px; }
-}
-
-@media (max-width: 768px) {
-  html { font-size: 14px; }
-}
-
-@media (max-width: 480px) {
-  html { font-size: 13px; }
 }
 
 img {
